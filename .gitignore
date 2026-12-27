@@ -4,3 +4,7 @@ capture_screenshots.py
 package.json
 package-lock.json
 .vercel/
+
+# local secrets / notes
+*api keys*.txt
+*keys*.txt
