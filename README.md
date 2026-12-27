@@ -2,18 +2,28 @@
 
 **Live demo: https://theparthi.github.io/Sign_Language/**
 
-Sign letters of the American Sign Language alphabet to your camera. The page spells them out and can say the word aloud. You can also type a word to see it signed by a drawn hand. The video stays on your device.
+Sign American Sign Language letters, numbers or your own saved signs to your camera. The page writes them down and can say them aloud. You can also type a word to see it signed by a drawn hand. The video stays on your device.
+
+What you can do on the page:
+
+- **Read** letters A to Y (not J or Z) and numbers 0 to 9 from the camera, front or back
+- **Learn** 26 letters by difficulty, 11 numbers and 24 first words, and practise letters and numbers with feedback
+- **Teach it your own signs.** It stores 21 hand points per sign in your browser and matches new hands against them. Recording a letter it misreads makes it use your version first
+- **Save, replay, download and delete** a history, also kept only in your browser
+- **Set** the voice, speed, pitch, volume, how sure it must be, face and body tracking, sound and a dark background
 
 | On 616 photos not used for training | Read correctly |
 |---|---|
 | The letter model in `docs/` | 495 (80.4%) |
 | The if/else rules in `assets/js/main.js` | 80 (13.0%) |
 
-Hands were found in 616 of 652 photos. The model reads 24 letters. J and Z are movements, so it cannot read them, and it usually mistakes T for S. It reads letters only and does not translate ASL.
+Numbers: 373 of 374 close-up photos on a plain wall, from students not used for training. Expect less from a webcam.
 
-**How it works:** MediaPipe finds 21 points on the hand, then a small neural network picks the letter. It was trained on 1,874 hand samples from [ASLNow](https://huggingface.co/datasets/sid220/asl-now-fingerspelling) (MIT) and tested on [asl_letters](https://huggingface.co/datasets/EitanG98/asl_letters) (public domain).
+Hands were found in 616 of 652 letter photos and 1,821 of 2,062 number photos. The letter model reads 24 letters. J and Z are movements, so it cannot read them, and it usually mistakes T for S. It reads still hand shapes only and does not translate ASL.
 
-**Credits:** the original hackathon app, described below, is [raise-26-sign-interpreter](https://github.com/dezzydez007/raise-26-sign-interpreter). The page in `docs/`, its letter model and the drawn hands are by Parthiban G. Hand tracking is Google MediaPipe, Apache 2.0.
+**How it works:** MediaPipe finds 21 points on the hand, then a small neural network picks the letter. It was trained on 1,874 hand samples from [ASLNow](https://huggingface.co/datasets/sid220/asl-now-fingerspelling) (MIT) and tested on [asl_letters](https://huggingface.co/datasets/EitanG98/asl_letters) (public domain). The number model is the same kind of network, trained on 1,447 photos from the [Sign Language Digits Dataset](https://github.com/ardamavi/Sign-Language-Digits-Dataset) by Arda Mavi and Zeynep Dikle (Apache 2.0).
+
+**Credits:** the original hackathon app, described below, is [raise-26-sign-interpreter](https://github.com/dezzydez007/raise-26-sign-interpreter). The page in `docs/`, its letter and number models and the drawn hands are by Parthiban G. Hand tracking is Google MediaPipe, Apache 2.0.
 
 ---
 

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fingerspell: read ASL letters with your camera</title>
-<meta name="description" content="Sign letters of the American Sign Language alphabet to your camera and the page spells them out and says them aloud. Video never leaves your device.">
+<title>Fingerspell: read ASL letters and numbers with your camera</title>
+<meta name="description" content="Sign American Sign Language letters, numbers or your own saved signs to your camera. The page writes them down and says them aloud. Video never leaves your device.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231240a0'/%3E%3Cg stroke='%23ffc72e' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='%23ffc72e'%3E%3Cpath d='M12 24l-1-17M16 23l6-16M12 24h7l3-5'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -12,12 +12,13 @@
 <body>
 <main>
 <section class="read">
-  <header class="top"><span class="name">Fingerspell</span><nav><a href="#alphabet">Alphabet</a><a href="https://github.com/TheParthi/Sign_Language">GitHub</a></nav></header>
+  <header class="top"><span class="name">Fingerspell</span><nav><a href="#learn">Learn</a><a href="#mine">Your signs</a><a href="#history">History</a><a href="#settings">Settings</a></nav></header>
   <div class="grid">
     <div class="intro">
       <h1>Spell words with your hand</h1>
-      <p>Sign a letter of the American Sign Language alphabet to your camera. Hold it still and it joins the word below. The video stays on your device.</p>
-      <button type="button" id="cam" class="go">Start camera</button>
+      <p>Sign a letter or number of American Sign Language to your camera. Hold it still and it joins the word below. The video stays on your device.</p>
+      <fieldset class="pick" id="mode"><legend>Read</legend><label><input type="radio" name="mode" value="letters" checked><span>Letters</span></label><label><input type="radio" name="mode" value="numbers"><span>Numbers</span></label></fieldset>
+      <div class="row"><button type="button" id="cam" class="go">Start camera</button><button type="button" id="flip" hidden>Switch camera</button></div>
       <form id="play"><label for="word">Or type a word to see it signed</label><div><input id="word" maxlength="24" autocomplete="off" spellcheck="false" value="hello"><button type="submit">Sign it</button></div></form>
     </div>
     <div class="stage" id="stage">
@@ -26,29 +27,76 @@
       <div class="now"><span id="letter" aria-hidden="true"></span><span id="how"></span></div>
       <div class="hold" aria-hidden="true"><i id="hold"></i></div>
     </div>
-    <p id="status" role="status"></p>
+    <div class="say"><p id="status" role="status"></p><div id="track" hidden><span id="seen"></span><button type="button" id="saySeen">Say what it sees</button></div></div>
   </div>
   <div class="line">
     <output id="text" aria-label="Spelled so far"></output>
-    <div class="acts"><button type="button" id="space">Space</button><button type="button" id="back">Delete</button><button type="button" id="say">Speak</button><button type="button" id="copy">Copy</button><button type="button" id="clear">Clear</button></div>
+    <div class="acts"><button type="button" id="space">Space</button><button type="button" id="back">Delete</button><button type="button" id="say">Speak</button><button type="button" id="copy">Copy</button><button type="button" id="keep">Save to history</button><button type="button" id="clear">Clear</button></div>
   </div>
 </section>
-<section class="abc" id="alphabet">
-  <h2>The alphabet</h2>
-  <p>Choose a letter to practise it. With the camera on, the page tells you when it sees it. The number is how many test photos of that letter the model read correctly.</p>
-  <ul id="letters"></ul>
+<section class="abc" id="learn">
+  <h2>Learn the signs</h2>
+  <fieldset class="pick" id="kind"><legend>Show</legend><label><input type="radio" name="kind" value="letters" checked><span>Letters</span></label><label><input type="radio" name="kind" value="numbers"><span>Numbers</span></label><label><input type="radio" name="kind" value="words"><span>Words</span></label></fieldset>
+  <fieldset class="pick small" id="filter"><legend>Only</legend></fieldset>
+  <p id="kindNote"></p>
+  <ul id="cards"></ul>
+</section>
+<section class="mine" id="mine">
+  <div>
+    <h2>Teach it your own signs</h2>
+    <p>Name a sign, start the recording and hold the sign still. From then on the camera reads it like a letter. If it keeps misreading one of your letters, record that letter here and your version is used first.</p>
+    <form id="teach"><label for="signName">Name of the sign</label><div><input id="signName" maxlength="20" autocomplete="off" placeholder="Help"><button type="submit" class="solid">Record sign</button></div></form>
+    <p id="teachStatus" role="status"></p>
+    <p class="fine">It remembers the shape of one hand, not movement. Signs are saved only in this browser, as 21 points per hand. No photo or video is kept.</p>
+  </div>
+  <div><p id="noSigns">No signs saved yet.</p><ul id="signs"></ul></div>
+</section>
+<section class="hist" id="history">
+  <h2>History</h2>
+  <p id="visit"></p>
+  <p id="noHistory">Nothing saved yet. Spell something, then choose Save to history.</p>
+  <ol id="items"></ol>
+  <div class="acts" id="histActs"><button type="button" id="export">Download as CSV</button><button type="button" id="wipe">Delete all</button></div>
+  <p class="fine">History is kept only in this browser.</p>
+</section>
+<section class="set" id="settings">
+  <h2>Settings</h2>
+  <form id="prefs">
+    <fieldset><legend>Voice</legend>
+      <label for="voice">Speaker</label><select id="voice" name="voice"><option value="">Your device’s usual voice</option></select>
+      <label for="rate">Speed <output id="rateOut"></output></label><input type="range" id="rate" name="rate" min="0.5" max="2" step="0.1">
+      <label for="pitch">Pitch <output id="pitchOut"></output></label><input type="range" id="pitch" name="pitch" min="0" max="2" step="0.1">
+      <label for="volume">Volume <output id="volumeOut"></output></label><input type="range" id="volume" name="volume" min="0" max="1" step="0.05">
+      <button type="button" id="testVoice">Test voice</button>
+    </fieldset>
+    <fieldset><legend>Camera</legend>
+      <label for="sure">How sure it must be to add a letter</label><select id="sure" name="sure"><option value="0.9">90%, fewer mistakes</option><option value="0.8">80%, normal</option><option value="0.6">60%, adds letters sooner</option></select>
+      <label class="tick"><input type="checkbox" name="glove"> Draw the glove over my hand</label>
+      <label class="tick"><input type="checkbox" name="face"> Track my face (3.8 MB more)</label>
+      <label class="tick"><input type="checkbox" name="body"> Track my body (5.8 MB more)</label>
+    </fieldset>
+    <fieldset><legend>Page</legend>
+      <label class="tick"><input type="checkbox" name="sound"> Beep when a sign is added</label>
+      <label class="tick" id="buzzRow"><input type="checkbox" name="buzz"> Vibrate when a sign is added</label>
+      <label class="tick"><input type="checkbox" name="dark"> Dark background</label>
+      <button type="button" id="reset">Reset settings</button>
+    </fieldset>
+  </form>
+  <p id="setStatus" role="status"></p>
 </section>
 <section class="notes">
   <h2>How well it reads</h2>
   <div class="cols">
-    <p class="big">It read 495 of 616 photos correctly, or 80%. The rules it replaces got 80 of the same photos right, or 13%.</p>
+    <p class="big">Letters: 495 of 616 photos read correctly, or 80%. The rules it replaces got 80 of the same photos right, or 13%.</p>
     <div>
-      <p>The photos come from a public set that was not used for training. In another 36 photos no hand was found, so they were not read. It is weakest on T, which it usually takes for S. J and Z are drawn in the air, so it cannot read them.</p>
-      <p>Fingerspelling is only one small part of ASL, which is a full language with its own grammar. This page is for learning the letters. It is not an interpreter.</p>
+      <p>The letter photos come from a public set that was not used for training. In another 36 photos no hand was found, so they were not read. It is weakest on T, which it usually takes for S. J and Z are drawn in the air, so it cannot read them.</p>
+      <p>Numbers 0 to 9: 373 of 374 photos, from students whose hands were not used for training. Those are close-ups on a plain wall, so expect less from a webcam. A hand was found in 1,821 of the set’s 2,062 photos. It cannot read 10, which is a movement.</p>
+      <p>For best results, face the light, keep one hand in the frame and choose a plain background.</p>
+      <p>Fingerspelling is only one small part of ASL, which is a full language with its own grammar. This page is for learning letters, numbers and first words. It is not an interpreter.</p>
     </div>
     <div>
-      <p>This started as the <a href="https://github.com/dezzydez007/raise-26-sign-interpreter">RAISE-26 hackathon sign interpreter</a>. That app is still in the repository. The letter model, the drawn hands and this page are new, by Parthiban G.</p>
-      <p>Hand tracking: Google MediaPipe, Apache 2.0. Training hands: <a href="https://huggingface.co/datasets/sid220/asl-now-fingerspelling">ASLNow</a>, MIT. Test photos: <a href="https://huggingface.co/datasets/EitanG98/asl_letters">asl_letters</a>, public domain.</p>
+      <p>This started as the <a href="https://github.com/dezzydez007/raise-26-sign-interpreter">RAISE-26 hackathon sign interpreter</a>. That app is still in <a href="https://github.com/TheParthi/Sign_Language">this repository</a>. The letter and number models, the drawn hands and this page are new, by Parthiban G.</p>
+      <p>Hand tracking: Google MediaPipe, Apache 2.0. Training hands: <a href="https://huggingface.co/datasets/sid220/asl-now-fingerspelling">ASLNow</a>, MIT. Test photos: <a href="https://huggingface.co/datasets/EitanG98/asl_letters">asl_letters</a>, public domain. Number photos: <a href="https://github.com/ardamavi/Sign-Language-Digits-Dataset">Sign Language Digits Dataset</a> by Arda Mavi and Zeynep Dikle, Apache 2.0.</p>
     </div>
   </div>
 </section>
