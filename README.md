@@ -1,3 +1,22 @@
+# Fingerspell
+
+**Live demo: https://theparthi.github.io/Sign_Language/**
+
+Sign letters of the American Sign Language alphabet to your camera. The page spells them out and can say the word aloud. You can also type a word to see it signed by a drawn hand. The video stays on your device.
+
+| On 616 photos not used for training | Read correctly |
+|---|---|
+| The letter model in `docs/` | 495 (80.4%) |
+| The if/else rules in `assets/js/main.js` | 80 (13.0%) |
+
+Hands were found in 616 of 652 photos. The model reads 24 letters. J and Z are movements, so it cannot read them, and it usually mistakes T for S. It reads letters only and does not translate ASL.
+
+**How it works:** MediaPipe finds 21 points on the hand, then a small neural network picks the letter. It was trained on 1,874 hand samples from [ASLNow](https://huggingface.co/datasets/sid220/asl-now-fingerspelling) (MIT) and tested on [asl_letters](https://huggingface.co/datasets/EitanG98/asl_letters) (public domain).
+
+**Credits:** the original hackathon app, described below, is [raise-26-sign-interpreter](https://github.com/dezzydez007/raise-26-sign-interpreter). The page in `docs/`, its letter model and the drawn hands are by Parthiban G. Hand tracking is Google MediaPipe, Apache 2.0.
+
+---
+
 # Real-Time Sign Language Interpreter
 
 **RAISE-26 Hackathon Project #1559029**

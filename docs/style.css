@@ -1,0 +1,41 @@
+@font-face{font-family:Lexend;src:url(fonts/lexend-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--blue:#1240a0;--deep:#0b2c75;--glove:#ffc72e;--ink:#0a1c45;--pad:clamp(16px,4vw,60px)}
+*{box-sizing:border-box}
+body{margin:0;font:400 1.0625rem/1.55 Lexend,system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}a{color:inherit;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--glove);outline-offset:3px}
+.read{background:var(--blue);color:#fff;padding:0 var(--pad) 32px}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:60px}.top nav{display:flex;gap:24px}.top a{padding:12px 0}.name{font-weight:700;font-size:1.2rem}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px clamp(24px,4vw,64px);align-items:center}
+h1{font-size:clamp(2.7rem,6vw,5.4rem);line-height:.98;letter-spacing:-.045em;font-weight:760;text-wrap:balance}
+.intro p{max-width:44ch;margin:20px 0 24px;font-size:1.12rem}
+button,input{font:inherit}
+button{min-height:48px;padding:0 20px;border-radius:10px;border:2px solid #fff;background:transparent;color:inherit;font-weight:600;cursor:pointer}
+button:hover{background:#fff;color:var(--blue)}button:disabled{opacity:.6;cursor:default}
+.go{background:var(--glove);border-color:var(--glove);color:var(--ink);font-size:1.2rem;min-height:60px;padding:0 30px}.go:hover{background:#ffdb75;border-color:#ffdb75;color:var(--ink)}
+#play{margin-top:28px}#play label{display:block;margin-bottom:8px}#play div{display:flex;gap:8px;max-width:400px}
+#word{flex:1;min-width:0;min-height:48px;padding:0 14px;border-radius:10px;border:2px solid #fff;background:#fff;color:var(--ink)}
+.stage{position:relative;background:var(--deep);border-radius:20px;overflow:hidden;aspect-ratio:4/3}
+.stage canvas{display:block;width:100%;height:100%}
+.now{position:absolute;left:20px;bottom:18px;display:flex;align-items:flex-end;gap:14px;pointer-events:none}
+#letter{font-size:clamp(4.5rem,11vw,9.5rem);line-height:.74;font-weight:800;letter-spacing:-.04em;color:#fff;text-shadow:0 0 18px var(--deep)}
+#how{font-size:.98rem;line-height:1.3;max-width:20ch;background:var(--deep);padding:4px 8px;border-radius:6px}#how:empty{display:none}
+.hold{position:absolute;left:0;right:0;bottom:0;height:8px}.hold i{display:block;height:100%;width:100%;background:var(--glove);transform-origin:left;transform:scaleX(0)}
+#status{grid-column:2;min-height:1.6em}
+.line{display:grid;gap:14px;border-top:2px solid #6f8fd6;margin-top:16px;padding-top:12px}
+#text{display:block;font-size:clamp(3rem,9vw,8rem);line-height:1.05;font-weight:760;letter-spacing:-.03em;min-height:1.05em;overflow-wrap:anywhere;white-space:pre-wrap}
+#text::after{content:"";display:inline-block;width:.07em;height:.76em;background:var(--glove);margin-left:.06em;vertical-align:-.04em}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.abc{padding:64px var(--pad)}h2{font-size:clamp(1.9rem,3.6vw,3rem);letter-spacing:-.035em;line-height:1.05;font-weight:740}
+.abc>p{max-width:62ch;margin:12px 0 28px}
+#letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
+#letters button{width:100%;height:100%;padding:10px 12px 12px;border:2px solid transparent;border-radius:14px;background:var(--blue);color:#fff;text-align:left;display:grid;gap:4px;align-content:start;font-weight:400;font-size:.93rem;line-height:1.3}
+#letters button:hover{background:var(--deep)}#letters button:focus-visible{outline-color:var(--ink)}
+#letters button[aria-pressed=true]{background:var(--deep);border-color:var(--glove)}
+#letters canvas{width:100%;aspect-ratio:1}
+#letters .r{display:flex;justify-content:space-between;align-items:baseline}#letters b{font-size:1.9rem;line-height:1;font-weight:760}
+.notes{background:var(--ink);color:#fff;padding:64px var(--pad) 72px}.cols{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:24px 48px;margin-top:24px}.cols div{display:grid;gap:16px;align-content:start}
+.big{font-size:1.55rem;line-height:1.3;font-weight:560;letter-spacing:-.015em}
+@media (max-width:860px){.grid,.cols{grid-template-columns:minmax(0,1fr)}#status{grid-column:1}.go{width:100%}.stage{margin-top:8px}.abc,.notes{padding-block:48px}#letters{grid-template-columns:repeat(2,minmax(0,1fr))}.acts button{flex:1 1 28%;padding:0 8px}#play div{max-width:none}}
+@media (min-width:480px) and (max-width:860px){#letters{grid-template-columns:repeat(4,minmax(0,1fr))}}
